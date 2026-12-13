@@ -140,6 +140,7 @@ html.muji .ex b{font-weight:600}
     <button class="hb" id="bVoice" aria-label="字體與發音設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg></button>
   </div>
   <nav class="tabs">
+    <button id="bSR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg>背誦</button>
     <button id="bList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>列表</button>
     <button id="bCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="15" height="14" rx="2.5"/><path d="M21 8v10a3 3 0 01-3 3H7"/></svg>單字卡</button>
     <button id="bQuiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>測驗</button>
@@ -297,6 +298,7 @@ html.muji .ex b{font-weight:600}
 html.muji .gs,html.muji .tg,html.muji .pat{box-shadow:none;border:1px solid var(--line);border-radius:4px}
 html.apple .gs,html.apple .tg,html.apple .pat{box-shadow:none;border-radius:12px}
 </style>
+<section class="srw" id="vSR" hidden></section>
 <section class="lw" id="vLearn" hidden>
   <div class="seg" id="lSeg"><button data-t="g">文法重點</button><button data-t="t">對話用語</button><button data-t="p">句型整理</button></div>
   <div id="lBody"></div>
@@ -484,6 +486,52 @@ mark{background:color-mix(in srgb,var(--star) 30%,transparent);color:inherit;bor
 .go.wide{margin:6px 0 24px}
 html.muji .lc,html.muji .lu button{box-shadow:none;border:1px solid var(--line);border-radius:4px}
 html.apple .lc{box-shadow:none;border-radius:14px}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:480px){.tabs button{font-size:15px;gap:0;white-space:nowrap}.tabs button svg{display:none}}
+.srw{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+.srbig{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.srbig div{background:var(--card);border-radius:18px;padding:14px 8px;text-align:center}
+.srbig b{display:block;font-size:30px;font-weight:900;color:var(--blue);font-family:var(--fe),var(--fz),sans-serif}
+.srbig div:first-child b{font-size:38px}
+.srbig span{font-size:13.5px;color:var(--mute);font-weight:700}
+.srh .wide{width:100%;margin:0 0 10px}
+.ghost.wide{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:800;color:var(--ink)}
+.srbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:12px 0 8px}
+.srbar i{display:block;height:100%}.srbar i.m,.srleg i.m{background:var(--blue)}.srbar i.l,.srleg i.l{background:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.srleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);font-weight:700}
+.srleg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--line);margin-right:5px;vertical-align:-1px}
+.srst{font-size:14px;color:var(--mute);margin:8px 0 4px;min-height:1em}
+.srset{background:var(--card);border-radius:18px;padding:4px 14px 14px;margin-top:10px}
+.srhow{margin-top:12px;background:var(--card);border-radius:18px;padding:12px 14px}
+.srhow summary{font-weight:800;cursor:pointer}.srhow p{font-size:14.5px;line-height:1.75;margin:8px 0 0}
+.srprog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.srprog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.srcnt{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mute);font-weight:700;margin:6px 2px 10px}
+.srx{min-height:32px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);font-weight:800;font-size:13px;color:var(--mute);background:var(--card)}
+.srcard{position:relative;background:var(--card);border-radius:22px;padding:34px 18px 22px;text-align:center;min-height:260px;box-shadow:0 4px 14px rgba(19,90,95,.06)}
+.srtag{position:absolute;left:14px;top:12px;font-size:12px;font-weight:900;color:var(--mute);background:var(--bg);border-radius:8px;padding:2px 8px}
+.srtag.n{color:var(--on);background:var(--blue)}
+.srspk{position:absolute;right:8px;top:6px;color:var(--blue)}
+.srq.en{font-family:var(--fe),sans-serif;font-size:38px;font-weight:800;line-height:1.2;margin-top:18px;word-break:break-word}
+.srq.zh{font-size:28px;font-weight:900;line-height:1.4;margin-top:18px}
+.srsub{color:var(--mute);font-size:14.5px;margin-top:6px}
+.srin{display:block;width:100%;margin:18px 0 0;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:20px;text-align:center;font-family:var(--fe),sans-serif;color:var(--ink)}
+.srin:focus{outline:none;border-color:var(--blue)}
+.srans{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.srzh{font-size:24px;font-weight:900;line-height:1.45}
+.srchk{display:inline-block;margin-top:8px;font-weight:800;font-size:14px;padding:3px 10px;border-radius:8px}
+.srchk.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}.srchk.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+.srex{text-align:left;background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:14px}
+.srex .pp{font-size:13px;font-weight:800;color:var(--blue)}.srex .en{font-weight:700;font-size:15.5px;margin-top:2px}.srex .zh{color:var(--mute);font-size:14px;margin-top:2px}
+.srnt{text-align:left;font-size:13.5px;color:var(--mute);margin-top:10px;line-height:1.6}
+.srshow{margin-top:14px}
+.srrate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.srrate button{min-height:64px;border-radius:16px;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid transparent}
+.srrate small{font-size:12px;font-weight:700;opacity:.8}
+.srrate .r0{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.srrate .r1{background:color-mix(in srgb,var(--star) 16%,var(--card));color:color-mix(in srgb,var(--star) 70%,var(--ink))}
+.srrate .r2{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.srend{text-align:center;padding:30px 10px}.srbig1{font-size:56px}.srend h2{margin:8px 0}.srend p{color:var(--mute)}
+html.muji .srcard,html.muji .srbig div,html.muji .srset,html.muji .srhow{box-shadow:none;border:1px solid var(--line);border-radius:6px}
 </style>
 <div class="ov" id="mOv" hidden><div class="sheet" role="dialog" aria-label="看更多"><div class="grab"></div><div id="mBody"></div><button class="go" id="mDone">關閉</button></div></div>
 <div class="ov" id="vOv" hidden><div class="sheet" role="dialog" aria-label="設定">
@@ -570,7 +618,7 @@ const BOOKS={tc:"統測",toeic:"多益"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const S={weeks:store.get("vk-weeks",[0]),view:store.get("vk-view","list"),lang:store.get("vk-lang","both"),starOnly:false,stars:new Set(store.get("vk-stars",[])),order:null,auto:null};
+const S={weeks:store.get("vk-weeks",[0]),view:store.get("vk-view","sr"),lang:store.get("vk-lang","both"),starOnly:false,stars:new Set(store.get("vk-stars",[])),order:null,auto:null};
 const hasW=i=>WEEKS[i]&&(WEEKS[i].words.length>0||!!WEEKS[i].quiz);
 S.weeks=(Array.isArray(S.weeks)?S.weeks:[0]).filter(hasW);if(!S.weeks.length)S.weeks=[0];
 const items=()=>S.weeks.slice().sort((a,b)=>a-b).flatMap(wk=>WEEKS[wk].words.map((a,i)=>({no:(S.weeks.length>1?WEEKS[wk].short+"·":"")+(i+1),en:a[0],ipa:a[1],pos:a[2],zh:a[3],nt:a[4],ex:a[5],ph:a[2]==="片",key:wk+":"+a[0]})));
@@ -726,13 +774,13 @@ document.addEventListener("keydown",e=>{if(S.view!=="card"||e.target.tagName==="
 
 /* nav */
 function show(v){
-  S.view=v;if(v==="list"||v==="card")store.set("vk-view",v);stopAuto();
+  S.view=v;if(v==="list"||v==="card"||v==="sr")store.set("vk-view",v);stopAuto();
   $("main").hidden=!(v==="list"||v==="card");$("vList").hidden=v!=="list";$("vCard").hidden=v!=="card";
-  $("vQS").hidden=v!=="qs";$("vLearn").hidden=v!=="learn";$("vP").hidden=v!=="p";$("vQ").hidden=v!=="q";$("vQE").hidden=v!=="qe";$("play").hidden=v!=="card";
+  $("vQS").hidden=v!=="qs";$("vSR").hidden=v!=="sr";$("bSR").classList.toggle("on",v==="sr");$("vLearn").hidden=v!=="learn";$("vP").hidden=v!=="p";$("vQ").hidden=v!=="q";$("vQE").hidden=v!=="qe";$("play").hidden=v!=="card";
   $("bList").classList.toggle("on",v==="list");$("bLearn").classList.toggle("on",v==="learn");$("bCard").classList.toggle("on",v==="card");$("bQuiz").classList.toggle("on",v[0]==="q"||v==="p");
-  document.documentElement.classList.toggle("lock",v==="card");window.scrollTo(0,0);head();if(v==="list")renderList();if(v==="card"){renderCards();requestAnimationFrame(()=>{fitCard();go(idx,"instant")})}if(v==="qs"){qInfo();pInfo()}if(v==="learn")renderLearn();window.scrollTo(0,0);
+  document.documentElement.classList.toggle("lock",v==="card");window.scrollTo(0,0);head();if(v==="list")renderList();if(v==="card"){renderCards();requestAnimationFrame(()=>{fitCard();go(idx,"instant")})}if(v==="qs"){qInfo();pInfo()}if(v==="learn")renderLearn();if(v==="sr")renderSR();window.scrollTo(0,0);
 }
-$("bList").onclick=()=>show("list");$("bCard").onclick=()=>show("card");$("bQuiz").onclick=()=>show("qs");$("bLearn").onclick=()=>show("learn");
+$("bSR").onclick=()=>show("sr");$("bList").onclick=()=>show("list");$("bCard").onclick=()=>show("card");$("bQuiz").onclick=()=>show("qs");$("bLearn").onclick=()=>show("learn");
 $("segL").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;store.set("vk-lang",S.lang);head();S.view==="list"?renderList():renderCards(true)};
 $("bStar").onclick=()=>{S.starOnly=!S.starOnly;S.order=null;head();S.view==="card"?renderCards():renderList()};
 $("bShuf").onclick=()=>{if(S.order)S.order=null;else{const k=shown().map(w=>w.key);S.order=rnd(k)}head();S.view==="card"?renderCards():renderList()};
@@ -1368,6 +1416,75 @@ QB_SELF.push(...[
 {part:"F",no:1,type:"tr",stem:"我下學期不是修化學就是修物理。",ans:["I'll take either chemistry or physics next semester.","I will take either chemistry or physics next semester."],exp:"either A or B 不是 A 就是 B。"}
 ].map(q=>({...q,src:"self",unit:8})));
 
+/* ===== 背誦：間隔重複（Leitner） ===== */
+const SR_INT=[0,1,2,4,7,15,30];
+const srToday=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)};
+let SR=store.get("vk-srs",{}),SRF=store.get("vk-srcfg",{nw:15,dir:"en"}),SRD=store.get("vk-srday",{day:0,nw:0,rv:0,ok:0,streak:0,last:0});
+function srSave(){store.set("vk-srs",SR);store.set("vk-srday",SRD);store.set("vk-srcfg",SRF)}
+function srDayFix(){const t=srToday();if(SRD.day!==t){SRD.day=t;SRD.nw=0;SRD.rv=0;SRD.ok=0}}
+function srStat(){const l=items(),t=srToday();let due=[],nw=[],lrn=0,mst=0,hard=[];
+  l.forEach(w=>{const r=SR[w.key];if(!r)nw.push(w);else{if(r.d<=t)due.push(w);if(r.b>=5)mst++;else lrn++;if(r.w>=2&&r.b<4)hard.push(w)}});
+  return {l,due,nw,lrn,mst,hard}}
+let SQ=[],SQi=0,SQrev=false,SQdone=0,SQgood=0,SQmode="day";
+function srBuild(mode){srDayFix();const s=srStat();SQmode=mode;let q=[];
+  if(mode==="day"){q=rnd(s.due.map(w=>w.key)).map(k=>s.l.find(w=>w.key===k));const left=Math.max(0,SRF.nw-SRD.nw);q=q.concat(s.nw.slice(0,left))}
+  else if(mode==="more")q=s.nw.slice(0,10);
+  else if(mode==="hard")q=rnd(s.hard.map(w=>w.key)).map(k=>s.l.find(w=>w.key===k));
+  SQ=q.map(w=>({w,isNew:!SR[w.key]}));SQi=0;SQrev=false;SQdone=0;SQgood=0}
+function srDir(item){if(SRF.dir==="mix")return (item.w.key.length+SQi)%2?"zh":"en";return SRF.dir}
+function srHome(){srDayFix();const s=srStat(),tot=s.l.length||1,left=Math.max(0,SRF.nw-SRD.nw),todayN=s.due.length+Math.min(left,s.nw.length);
+  const pct=x=>Math.round(x/tot*100);
+  return `<div class="srh">
+  <div class="srbig"><div><b>${todayN}</b><span>今天要背</span></div><div><b>${s.due.length}</b><span>到期複習</span></div><div><b>${Math.min(left,s.nw.length)}</b><span>新字</span></div></div>
+  <button class="go wide" data-sr="day" ${todayN?"":"disabled"}>${todayN?"開始今天的背誦":"今天的份量完成了 🎉"}</button>
+  ${!todayN&&s.nw.length?`<button class="ghost wide" data-sr="more">再多背 10 個新字</button>`:""}
+  ${s.hard.length?`<button class="ghost wide" data-sr="hard">練易錯字（${s.hard.length}）</button>`:""}
+  <div class="srbar"><i style="width:${pct(s.mst)}%" class="m"></i><i style="width:${pct(s.lrn)}%" class="l"></i></div>
+  <div class="srleg"><span><i class="m"></i>熟記 ${s.mst}</span><span><i class="l"></i>學習中 ${s.lrn}</span><span><i></i>還沒背 ${s.nw.length}</span></div>
+  <p class="srst">${SRD.streak?`連續 ${SRD.streak} 天`:""}${SRD.rv?`${SRD.streak?"・":""}今天背了 ${SRD.rv} 次，答對 ${Math.round(SRD.ok/SRD.rv*100)}%`:""}</p>
+  <div class="srset"><div class="qh">每天新字</div><div class="pills" id="srNw">${[5,10,15,20,30].map(n=>`<button class="pill ${SRF.nw===n?"on":""}" data-nw="${n}">${n}</button>`).join("")}</div>
+  <div class="qh">題目方向</div><div class="pills" id="srDirP">${[["en","看英文想中文"],["zh","看中文拼英文"],["mix","混合"]].map(([k,t])=>`<button class="pill ${SRF.dir===k?"on":""}" data-dir="${k}">${t}</button>`).join("")}</div></div>
+  <details class="srhow"><summary>這個背法為什麼比較有效？</summary><p>1. <b>主動回想</b>：先自己想答案再翻卡，比一直看更記得住。<br>2. <b>間隔複習</b>：答「會了」的字，隔 1、2、4、7、15、30 天再出現；答「不會」的字，這一輪會一直出現到你會為止。<br>3. <b>少量每天</b>：每天固定份量（建議 10～15 個新字），比考前一次背 100 個有效很多。<br>4. 「看中文拼英文」最難但記最牢，熟了之後可以改用它。</p></details>
+  </div>`}
+function srCard(){const it=SQ[SQi],w=it.w,dir=srDir(it),r=SR[w.key];
+  const tag=it.isNew?'<span class="srtag n">新字</span>':`<span class="srtag">第 ${r?r.b:1} 盒</span>`;
+  const front=dir==="en"?`<div class="srq en">${esc(w.en)}</div><div class="srsub">${esc(w.pos)}${w.ipa?` ・ [${esc(w.ipa)}]`:""}</div>`
+    :`<div class="srq zh">${esc(w.zh)}</div><div class="srsub">${esc(w.pos)}・${w.en.length} 個字母${w.en.includes(" ")?"（片語）":""}・開頭 ${esc(w.en[0])}</div>${SQrev?"":`<input id="srIn" class="srin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="拼拼看（可略過）">`}`;
+  let back="";
+  if(SQrev){const typed=(window.__srTyped||"").trim().toLowerCase(),ok=dir==="zh"&&typed?typed===w.en.toLowerCase():null;
+    back=`<div class="srans">${dir==="zh"?`<div class="srq en">${esc(w.en)}</div>${ok===null?"":`<div class="srchk ${ok?"ok":"bad"}">${ok?"拼對了！":"你拼的是："+esc(typed)}</div>`}<div class="srsub">${w.ipa?`[${esc(w.ipa)}]`:""}</div>`:`<div class="srzh">${esc(w.zh)}</div>`}
+    ${w.ex?`<div class="srex"><div class="pp">${esc(w.ex[0])}</div><div class="en">${esc(w.ex[1])}</div><div class="zh">${esc(w.ex[2])}</div></div>`:""}
+    ${w.nt?`<div class="srnt">${esc(w.nt.split("\n").slice(0,2).join("　"))}</div>`:""}</div>`}
+  const prog=`<div class="srprog"><i style="width:${Math.round(SQi/SQ.length*100)}%"></i></div><div class="srcnt">${SQi+1} / ${SQ.length}<button class="srx" data-sr="quit">結束</button></div>`;
+  const btns=SQrev?`<div class="srrate"><button data-rate="0" class="r0">不會<small>等下再考</small></button><button data-rate="1" class="r1">模糊<small>明天</small></button><button data-rate="2" class="r2">會了<small>${SR_INT[Math.min(6,(r?r.b:0)+1)]} 天後</small></button></div>`
+    :`<button class="go wide srshow" data-sr="show">顯示答案</button>`;
+  return prog+`<div class="srcard">${tag}<button class="ib srspk" data-say="${esc(dir==="en"||SQrev?w.en:"")}" ${dir==="zh"&&!SQrev?"hidden":""} aria-label="唸出來">${SPK}</button>${front}${back}</div>`+btns}
+function srEnd(){return `<div class="srend"><div class="srbig1">🎉</div><h2>這輪完成！</h2><p>背了 ${SQdone} 次，第一次就答對 ${SQgood} 個。</p><button class="go wide" data-sr="home">回背誦首頁</button></div>`}
+let srIn=false;
+function renderSR(){const el=$("vSR");if(!srIn){el.innerHTML=srHome();return}
+  if(SQi>=SQ.length){srIn=false;el.innerHTML=srEnd();return}
+  el.innerHTML=srCard();const inp=$("srIn");if(inp){inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();srReveal()}}}
+  const it=SQ[SQi];if(SRF.dir!=="zh"&&srDir(it)==="en"&&!SQrev&&store.get("vk-srauto",true))setTimeout(()=>say(it.w.en),150)}
+function srReveal(){const inp=$("srIn");window.__srTyped=inp?inp.value:"";SQrev=true;renderSR();const it=SQ[SQi];if(srDir(it)==="zh")setTimeout(()=>say(it.w.en),150)}
+function srRate(g){srDayFix();const it=SQ[SQi],k=it.w.key,t=srToday();let r=SR[k]||{b:0,d:t,w:0};
+  if(it.isNew&&!it.counted){SRD.nw++;it.counted=true}
+  SRD.rv++;SQdone++;if(g>0)SRD.ok++;
+  if(!it.tried){it.tried=true;if(g===2)SQgood++}
+  if(g===0){r.b=1;r.d=t;r.w=(r.w||0)+1;const back=Object.assign({},it,{isNew:false});SQ.splice(Math.min(SQ.length,SQi+4),0,back)}
+  else if(g===1){r.b=Math.max(1,r.b);r.d=t+1}
+  else{r.b=Math.min(6,r.b+1);r.d=t+SR_INT[r.b]}
+  SR[k]=r;if(SRD.last!==t){SRD.streak=SRD.last===t-1?SRD.streak+1:1;SRD.last=t}
+  srSave();SQi++;SQrev=false;window.__srTyped="";renderSR();window.scrollTo(0,0)}
+$("vSR").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say!==undefined){if(b.dataset.say)say(b.dataset.say);return}
+  if(b.dataset.nw){SRF.nw=+b.dataset.nw;srSave();renderSR();return}
+  if(b.dataset.dir){SRF.dir=b.dataset.dir;srSave();renderSR();return}
+  if(b.dataset.rate!==undefined){srRate(+b.dataset.rate);return}
+  const a=b.dataset.sr;if(!a)return;
+  if(a==="show"){srReveal();return}
+  if(a==="quit"||a==="home"){srIn=false;renderSR();window.scrollTo(0,0);return}
+  srBuild(a);if(SQ.length){srIn=true;renderSR();window.scrollTo(0,0)}});
+
 /* practice: 講義題型練習 */
 const PS={...PS_SELF,...PS_BOOK},QB=[...QB_BOOK,...QB_SELF];
 const PARTS={A:"字彙",B:"對話",C:"文法",D:"克漏字",E:"閱讀",F:"非選"};
@@ -1606,7 +1723,7 @@ $("lBody").addEventListener("click",e=>{
   if(t.dataset.o!==undefined){const box=t.closest(".lq");if(box.classList.contains("done"))return;const a=+box.dataset.ans,o=+t.dataset.o;box.classList.add("done");box.querySelectorAll("[data-o]").forEach(b=>{if(+b.dataset.o===a)b.classList.add("ok");else if(b===t)b.classList.add("bad")});const ex=box.querySelector(".lexp");ex.hidden=false;ex.insertAdjacentHTML("afterbegin",`<b>${o===a?"答對了！":"正確答案是 "+"ABCD"[a]}</b>`);return}
 });
 
-show(S.view==="card"?"card":"list");
+show(S.view==="card"?"card":S.view==="list"?"list":"sr");
 }
 </script>
 </body>

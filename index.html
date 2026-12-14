@@ -1497,6 +1497,11 @@ $("vSR").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(a==="quit"||a==="home"){srIn=false;renderSR();window.scrollTo(0,0);return}
   srBuild(a);if(SQ.length){srIn=true;renderSR();window.scrollTo(0,0)}});
 
+
+/* 自動更新：發現網站有新版就重新載入 */
+const BUILD="1797252606";
+function chkUpd(){try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD&&sessionStorage.getItem("vk-upd")!==m[1]){sessionStorage.setItem("vk-upd",m[1]);location.replace(location.pathname+"?v="+m[1])}}).catch(()=>{})}catch(e){}}
+chkUpd();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkUpd()});
 /* practice: 講義題型練習 */
 const PS={...PS_SELF,...PS_BOOK},QB=[...QB_BOOK,...QB_SELF];
 const PARTS={A:"字彙",B:"對話",C:"文法",D:"克漏字",E:"閱讀",F:"非選"};

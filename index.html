@@ -253,6 +253,7 @@ html.muji .ex b{font-weight:600}
 .info{color:var(--mute);font-size:14px;margin:12px 2px 0}
 .qtop{display:flex;justify-content:space-between;font:900 15px var(--fe),var(--fz);color:var(--mute);margin-bottom:8px}
 .qq{position:relative;background:var(--card);border-radius:20px;padding:44px 18px 30px;text-align:center;margin-bottom:16px;box-shadow:0 10px 30px rgba(19,90,95,.1)}
+.ch:has(.chz){flex-wrap:wrap;row-gap:2px}.ch .chz{display:block;flex-basis:100%;padding-left:44px;font-size:14px;font-weight:600;color:var(--mute);font-family:var(--fz),sans-serif}.ch.en .chz{font-family:var(--fz),sans-serif}.ch:not(.en) .chz{font-family:var(--fe),var(--fz),sans-serif}
 .qspk{position:absolute;right:10px;top:8px;color:var(--blue)}.qspk[hidden]{display:none}
 .qq .k{font-size:14px;color:var(--mute);font-weight:500}
 .qq .w{font:900 clamp(30px,9vw,44px)/1.15 var(--fe),var(--fz),sans-serif;margin-top:8px}
@@ -835,7 +836,8 @@ function ask(){
 }
 $("qA").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||answered)return;const q=Q[qi],ok=b.dataset.k===q.w.key;
   b.classList.add(ok?"ok":"bad");if(!ok)$("qA").querySelector(`[data-k="${CSS.escape(q.w.key)}"]`).classList.add("ok");mark(ok)});
-function mark(ok){const q=Q[qi];answered=true;if(ok)score++;else wrong.push(q.w);
+function mark(ok){const q=Q[qi];answered=true;
+  if(q.ty==="z2e"||q.ty==="e2z")$("qA").querySelectorAll(".ch").forEach(btn=>{const o=q.opts.find(x=>x.key===btn.dataset.k);if(o&&!btn.querySelector(".chz"))btn.insertAdjacentHTML("beforeend",`<span class="chz">${esc(q.ty==="z2e"?o.zh:o.en)}</span>`)});if(ok)score++;else wrong.push(q.w);
   $("qFb").className="fb "+(ok?"ok":"bad");$("qFb").textContent=(ok?"答對了！ ":"正確答案：")+q.w.en+"　"+q.w.zh;
   $("qSc").textContent=`✓ ${score}`;$("qNext").hidden=false;$("qSpk").hidden=false;$("qNext").textContent=qi+1<Q.length?"下一題":"看結果";say(q.w.en)}
 function next(){qi++;if(qi<Q.length)ask();else end()}

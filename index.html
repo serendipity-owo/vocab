@@ -140,11 +140,11 @@ html.muji .ex b{font-weight:600}
     <button class="hb" id="bVoice" aria-label="字體與發音設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg></button>
   </div>
   <nav class="tabs">
-    <button id="bSR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg>背誦</button>
     <button id="bList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>列表</button>
     <button id="bCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="15" height="14" rx="2.5"/><path d="M21 8v10a3 3 0 01-3 3H7"/></svg>單字卡</button>
     <button id="bQuiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>測驗</button>
     <button id="bLearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg>學習</button>
+    <button id="bSR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg>背誦</button>
   </nav>
 </div></header>
 
@@ -253,6 +253,7 @@ html.muji .ex b{font-weight:600}
 .info{color:var(--mute);font-size:14px;margin:12px 2px 0}
 .qtop{display:flex;justify-content:space-between;font:900 15px var(--fe),var(--fz);color:var(--mute);margin-bottom:8px}
 .qq{position:relative;background:var(--card);border-radius:20px;padding:44px 18px 30px;text-align:center;margin-bottom:16px;box-shadow:0 10px 30px rgba(19,90,95,.1)}
+.qspk{position:absolute;right:10px;top:8px;color:var(--blue)}.qspk[hidden]{display:none}
 .qq .k{font-size:14px;color:var(--mute);font-weight:500}
 .qq .w{font:900 clamp(30px,9vw,44px)/1.15 var(--fe),var(--fz),sans-serif;margin-top:8px}
 .ch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:18px;font-weight:500}
@@ -375,7 +376,7 @@ html.apple .gs,html.apple .tg,html.apple .pat{box-shadow:none;border-radius:12px
 <section class="qw" id="vQ" hidden>
   <div class="qtop"><span id="qNo"></span><span id="qSc"></span></div>
   <div class="prog"><i id="qBar"></i></div>
-  <div class="qq"><div class="k" id="qK"></div><div class="w" id="qW"></div></div>
+  <div class="qq"><button class="ib qspk" id="qSpk" aria-label="唸出單字"></button><div class="k" id="qK"></div><div class="w" id="qW"></div></div>
   <div id="qA"></div>
   <p class="fb" id="qFb"></p>
   <button class="go" id="qNext" hidden style="margin-top:6px">下一題</button>
@@ -816,7 +817,7 @@ $("qStart").onclick=()=>{
 function ask(){
   const q=Q[qi];answered=false;
   $("qNo").textContent=`第 ${qi+1} / ${Q.length} 題`;$("qSc").textContent=`✓ ${score}`;$("qBar").style.width=qi/Q.length*100+"%";
-  $("qFb").textContent="";$("qFb").className="fb";$("qNext").hidden=true;
+  $("qFb").textContent="";$("qFb").className="fb";$("qNext").hidden=true;$("qSpk").hidden=q.ty!=="e2z";
   const zh=(q.w.ph?"片語　":q.w.pos+" ")+q.w.zh,L="ABCD";
   if(q.ty==="e2z"){$("qK").textContent="這個字的中文是？";$("qW").textContent=q.w.en;$("qA").innerHTML=q.opts.map((o,i)=>`<button class="ch" data-k="${esc(o.key)}"><b>${L[i]}</b>${esc(o.zh)}</button>`).join("")}
   else if(q.ty==="z2e"){$("qK").textContent="哪個英文是這個意思？";$("qW").textContent=zh;$("qA").innerHTML=q.opts.map((o,i)=>`<button class="ch en" data-k="${esc(o.key)}"><b>${L[i]}</b>${esc(o.en)}</button>`).join("")}
@@ -829,9 +830,10 @@ $("qA").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b||answ
   b.classList.add(ok?"ok":"bad");if(!ok)$("qA").querySelector(`[data-k="${CSS.escape(q.w.key)}"]`).classList.add("ok");mark(ok)});
 function mark(ok){const q=Q[qi];answered=true;if(ok)score++;else wrong.push(q.w);
   $("qFb").className="fb "+(ok?"ok":"bad");$("qFb").textContent=(ok?"答對了！ ":"正確答案：")+q.w.en+"　"+q.w.zh;
-  $("qSc").textContent=`✓ ${score}`;$("qNext").hidden=false;$("qNext").textContent=qi+1<Q.length?"下一題":"看結果";say(q.w.en)}
+  $("qSc").textContent=`✓ ${score}`;$("qNext").hidden=false;$("qSpk").hidden=false;$("qNext").textContent=qi+1<Q.length?"下一題":"看結果";say(q.w.en)}
 function next(){qi++;if(qi<Q.length)ask();else end()}
 $("qNext").onclick=next;
+$("qSpk").innerHTML=SPK;$("qSpk").onclick=()=>{const q=Q[qi];if(q)say(q.w.en)};
 function end(){show("qe");const p=Math.round(score/Q.length*100);$("eRing").style.setProperty("--p",p);$("eSc").textContent=p+"%";$("eTx").textContent=`${Q.length} 題答對 ${score} 題`;
   $("eWh").textContent=wrong.length?`答錯的 ${wrong.length} 個`:"全部答對，太強了！";$("eStar").hidden=!wrong.length;$("eStar").textContent="錯的全部加星號";
   $("eList").innerHTML=wrong.map(w=>`<div><b>${esc(w.en)}</b>${posTag(w)}<span>${esc(w.zh)}</span></div>`).join("")}

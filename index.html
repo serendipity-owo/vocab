@@ -676,15 +676,22 @@ applyFont();
 
 /* voice */
 const V={acc:store.get("vk-acc","en-US"),name:store.get("vk-voice",""),rate:store.get("vk-rate",0.9)};
-const allVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}};
+let VL=[];const vLoad=()=>{try{const a=speechSynthesis.getVoices();if(a.length)VL=a}catch(e){}return VL};vLoad();try{speechSynthesis.addEventListener("voiceschanged",vLoad)}catch(e){}
+const allVoices=()=>vLoad().filter(v=>/^en/i.test(v.lang));
+const vId=v=>v.voiceURI||v.name;
 const accVoices=()=>{const a=allVoices();if(V.acc==="en")return a;const f=a.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(V.acc.toLowerCase()));return f.length?f:a};
-const curVoice=()=>{const a=accVoices();return a.find(v=>v.name===V.name)||a.find(v=>v.default)||a[0]||null};
-const devSay=t=>{try{const u=new SpeechSynthesisUtterance(t);const v=curVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=V.acc==="en-GB"?"en-GB":"en-US";u.rate=V.rate;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
-const say=t=>devSay(String(t).replace(/\(.*?\)/g,""));
+const curVoice=()=>{const a=accVoices();return a.find(v=>vId(v)===V.name)||a.find(v=>v.name===V.name)||a.find(v=>v.default)||a.find(v=>/samantha|alex|daniel|karen/i.test(v.name))||a[0]||null};
+let sayT=0;
+function devSay(t,tries){try{
+  if(!allVoices().length&&(tries||0)<8){clearTimeout(sayT);sayT=setTimeout(()=>devSay(t,(tries||0)+1),120);return}
+  const u=new SpeechSynthesisUtterance(t);const v=curVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=V.acc==="en-GB"?"en-GB":"en-US";u.rate=V.rate;u.pitch=1;u.volume=1;
+  const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();clearTimeout(sayT);
+  if(busy)sayT=setTimeout(()=>speechSynthesis.speak(u),60);else speechSynthesis.speak(u)}catch(e){}}
+const say=t=>devSay(String(t).replace(/\(.*?\)/g,"").replace(/\s*\/\s*/g," or ").replace(/\bsb\./g,"somebody").replace(/\bsth\./g,"something").replace(/\s+/g," ").trim());
 const ACCN={"en-US":"美","en-GB":"英","en-AU":"澳","en-IN":"印","en-IE":"愛","en-ZA":"南非","en-CA":"加"};
 function fillVoices(){const a=accVoices(),c=curVoice();
-  $("vSel").innerHTML=a.length?a.map(v=>{const l=v.lang.replace("_","-");const q=/premium/i.test(v.name+v.voiceURI)?"・高音質":/enhanced|增強/i.test(v.name+v.voiceURI)?"・增強":"";return `<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*\)/,""))}（${esc(ACCN[l]||l)}${q}）</option>`}).join(""):'<option value="">系統預設英文語音</option>';
-  if(c)$("vSel").value=c.name;
+  $("vSel").innerHTML=a.length?a.map(v=>{const l=v.lang.replace("_","-");const q=/premium/i.test(v.name+v.voiceURI)?"・高音質":/enhanced|增強/i.test(v.name+v.voiceURI)?"・增強":"";return `<option value="${esc(vId(v))}">${esc(v.name.replace(/\s*\(.*\)/,""))}（${esc(ACCN[l]||l)}${q}）</option>`}).join(""):'<option value="">系統預設英文語音</option>';
+  if(c)$("vSel").value=vId(c);
   document.querySelectorAll("#vAcc .pill").forEach(b=>b.classList.toggle("on",b.dataset.a===V.acc));
   $("vRate").value=V.rate;$("vRateT").textContent=V.rate.toFixed(1)+"x";const n=allVoices().length;$("vCount").textContent=n?`這裡可以選 ${n} 個英文聲音。`:"";
   }
@@ -692,7 +699,7 @@ try{speechSynthesis.addEventListener("voiceschanged",()=>{if(!$("vOv").hidden)fi
 $("bVoice").onclick=()=>{try{speechSynthesis.getVoices();setTimeout(fillVoices,400);setTimeout(fillVoices,1200)}catch(e){}fillThemes();fillFonts();fillVoices();$("vOv").hidden=false};
 $("vDone").onclick=()=>$("vOv").hidden=true;
 $("vOv").addEventListener("click",e=>{if(e.target.id==="vOv")$("vOv").hidden=true});
-$("vAcc").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;V.acc=b.dataset.a;store.set("vk-acc",V.acc);V.name="";const c=curVoice();if(c){V.name=c.name;store.set("vk-voice",V.name)}fillVoices()});
+$("vAcc").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;V.acc=b.dataset.a;store.set("vk-acc",V.acc);V.name="";const c=curVoice();if(c){V.name=vId(c);store.set("vk-voice",V.name)}fillVoices()});
 $("vSel").onchange=e=>{V.name=e.target.value;store.set("vk-voice",V.name);say("Hello, this is my voice.")};
 $("vRate").oninput=e=>{V.rate=+e.target.value;store.set("vk-rate",V.rate);$("vRateT").textContent=V.rate.toFixed(1)+"x"};
 $("vTest").onclick=()=>{const w=shown()[S.view==="card"?idx:0]||items()[0];say(w.en)};

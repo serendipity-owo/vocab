@@ -253,7 +253,8 @@ html.muji .ex b{font-weight:600}
 .info{color:var(--mute);font-size:14px;margin:12px 2px 0}
 .qtop{display:flex;justify-content:space-between;font:900 15px var(--fe),var(--fz);color:var(--mute);margin-bottom:8px}
 .qq{position:relative;background:var(--card);border-radius:20px;padding:44px 18px 30px;text-align:center;margin-bottom:16px;box-shadow:0 10px 30px rgba(19,90,95,.1)}
-.ch:has(.chz){flex-wrap:wrap;row-gap:2px}.ch .chz{display:block;flex-basis:100%;padding-left:44px;font-size:14px;font-weight:600;color:var(--mute);font-family:var(--fz),sans-serif}.ch.en .chz{font-family:var(--fz),sans-serif}.ch:not(.en) .chz{font-family:var(--fe),var(--fz),sans-serif}
+.ch .chz{margin-left:auto;flex:0 1 auto;min-width:0;max-width:52%;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}.ch:not(.en) .chz{font-family:var(--fe),var(--fz),sans-serif}
+#qNext{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .qspk{position:absolute;right:10px;top:8px;color:var(--blue)}.qspk[hidden]{display:none}
 .qq .k{font-size:14px;color:var(--mute);font-weight:500}
 .qq .w{font:900 clamp(30px,9vw,44px)/1.15 var(--fe),var(--fz),sans-serif;margin-top:8px}
